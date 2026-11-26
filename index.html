@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering AI Iteration | VET Administration</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#1f2a52',
+                            teal: '#00bec7',
+                            lightTeal: '#d2f0f0',
+                            grey: '#abb5bf',
+                            white: '#ffffff'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Layout and smooth accordion transition utilities */
+        body {
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .accordion-content {
+            transition: max-height 0.35s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        
+        .accordion-content.open {
+            max-height: 1200px;
+            opacity: 1;
+        }
+        
+        .chevron {
+            transition: transform 0.3s ease;
+        }
+        
+        .chevron.open {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="font-sans relative text-gray-800">
+
+    <!-- Header Section -->
+    <header class="p-6 md:p-8 text-center relative shadow-sm bg-brand-navy text-brand-white z-10 border-b-4 border-brand-teal">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Mastering AI Iteration in VET</h1>
+            <p class="text-base md:text-lg max-w-2xl mx-auto mb-6 text-brand-lightTeal">
+                AI rarely gets it perfect on the first try. As a VET Administrator or Student Services Officer, the secret to great results is guiding the AI with your operational know-how and compliance expertise.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-2">
+                <button type="button" onclick="openModal('mindset-modal')" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-transform hover:scale-105 shadow-lg bg-brand-lightTeal text-brand-navy">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4 4.5 4.5 0 0 1-3-4"/></svg>
+                    The Mindset Shift
+                </button>
+                <button type="button" onclick="openModal('questions-modal')" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-bold transition-transform hover:scale-105 shadow-lg bg-brand-teal text-brand-navy border border-brand-teal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                    Quick Reference
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto p-4 md:p-8 flex-grow w-full">
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2 text-brand-navy">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-teal shrink-0" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+                The 5 Principles of AI Iteration
+            </h2>
+            <p class="mb-6 text-gray-700">
+                Click on each principle below to see how to guide the AI when drafting student emails, enrolment checklists, compliance reminders, SMS file notes, or internal admin procedures.
+            </p>
+            
+            <!-- Dynamic Accordion Container -->
+            <div id="accordion-container" class="flex flex-col gap-2"></div>
+        </section>
+    </main>
+
+    <!-- Decorative Brand Footer -->
+    <footer class="w-full mt-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120" class="w-full h-16 md:h-24 block" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,120 L1440,120 L1440,0 Z" fill="#d2f0f0" opacity="0.8" />
+            <path d="M0,120 L1440,120 L1440,50 L0,120 Z" fill="#00bec7" />
+            <path d="M0,120 L1100,120 L0,30 Z" fill="#1f2a52" />
+            <g opacity="0.4" fill="#ffffff">
+                <circle cx="1320" cy="95" r="3.5" />
+                <circle cx="1340" cy="95" r="3.5" />
+                <circle cx="1360" cy="95" r="3.5" />
+                <circle cx="1380" cy="95" r="3.5" />
+                <circle cx="1330" cy="110" r="3.5" />
+                <circle cx="1350" cy="110" r="3.5" />
+                <circle cx="1370" cy="110" r="3.5" />
+                <circle cx="1390" cy="110" r="3.5" />
+            </g>
+        </svg>
+        <div class="h-4 w-full bg-brand-navy"></div>
+    </footer>
+
+    <!-- Modal 1: The Mindset Shift -->
+    <div id="mindset-modal" role="dialog" aria-modal="true" aria-labelledby="mindset-modal-title" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-5 md:p-6 border-b bg-brand-navy text-brand-white">
+                <h2 id="mindset-modal-title" class="text-xl md:text-2xl font-bold flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-teal shrink-0" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4 4.5 4.5 0 0 1-3-4"/></svg>
+                    The Mindset Shift for VET Admin
+                </h2>
+                <button type="button" onclick="closeModal('mindset-modal')" aria-label="Close modal" class="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto">
+                <p class="mb-6 text-gray-800 text-base md:text-lg leading-relaxed">
+                    Before AI, you didn't overthink writing enrolment follow-ups, chasing unverified USIs, or updating office procedures. Your brain automatically applied your RTO's policies, front-counter empathy, and compliance deadlines.
+                    <br/><br/>
+                    <strong>The AI lacks your lived experience at the student services desk.</strong> The real skill isn't typing clever prompts—it's consciously identifying your automatic RTO knowledge and explicitly directing the AI to apply it.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-lg border border-brand-grey bg-gray-50 shadow-sm">
+                        <h3 class="font-bold mb-4 flex items-center gap-2 text-brand-navy">
+                            <span class="w-8 h-8 rounded-full flex items-center justify-center bg-gray-200 text-gray-600 font-bold text-sm">Old</span>
+                            Intuitive Doing
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex gap-2 items-start"><span class="text-gray-400 mt-0.5 font-bold">•</span> <span>You stare at a blank email or checklist and type everything from scratch.</span></li>
+                            <li class="flex gap-2 items-start"><span class="text-gray-400 mt-0.5 font-bold">•</span> <span>You intuitively apply USI rules, fee policies, and student privacy boundaries.</span></li>
+                            <li class="flex gap-2 items-start"><span class="text-gray-400 mt-0.5 font-bold">•</span> <span>Focus: <strong>Producing</strong> every word of the communication or record yourself.</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-5 rounded-lg border shadow-sm border-brand-teal bg-brand-lightTeal">
+                        <h3 class="font-bold mb-4 flex items-center gap-2 text-brand-navy">
+                            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-sm bg-brand-teal">New</span>
+                            Explicit Directing
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-800">
+                            <li class="flex gap-2 items-start"><span class="text-brand-teal drop-shadow-sm mt-0.5 font-bold">•</span> <span>The AI generates a fast, generic administrative draft using placeholders.</span></li>
+                            <li class="flex gap-2 items-start"><span class="text-brand-teal drop-shadow-sm mt-0.5 font-bold">•</span> <span>You consciously inject missing RTO compliance rules, deadlines, and a supportive tone.</span></li>
+                            <li class="flex gap-2 items-start"><span class="text-brand-teal drop-shadow-sm mt-0.5 font-bold">•</span> <span>Focus: <strong>Reviewing and steering</strong> the AI's draft for accuracy and care.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t flex justify-end bg-[#f8fafc]">
+                <button type="button" onclick="closeModal('mindset-modal')" class="px-6 py-2 rounded-lg font-bold transition-colors shadow-sm bg-brand-navy text-brand-white hover:bg-opacity-90">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Quick Reference -->
+    <div id="questions-modal" role="dialog" aria-modal="true" aria-labelledby="questions-modal-title" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black bg-opacity-50 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="flex justify-between items-center p-5 md:p-6 border-b bg-brand-navy text-brand-white">
+                <h2 id="questions-modal-title" class="text-xl md:text-2xl font-bold flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand-teal shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                    Structuring Iteration Questions
+                </h2>
+                <button type="button" onclick="closeModal('questions-modal')" aria-label="Close modal" class="p-2 rounded-full hover:bg-white hover:bg-opacity-20 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto">
+                <p class="mb-6 text-gray-700">
+                    Think of this as a partnership: <strong>You are the expert in being human</strong> (student empathy, front-desk diplomacy, privacy judgement, RTO operations), and <strong>the AI is the expert in processing</strong> (structuring, summarising, formatting checklists, polishing tone). Use these prompts to guide the AI's drafts.
+                </p>
+                
+                <div class="overflow-x-auto rounded-lg border border-brand-grey">
+                    <table class="w-full text-left border-collapse min-w-[700px]">
+                        <thead>
+                            <tr class="bg-brand-lightTeal text-brand-navy">
+                                <th class="p-4 font-bold border-b border-gray-300 w-1/4">Goal</th>
+                                <th class="p-4 font-bold border-b border-gray-300 w-1/3">What to ask the AI...</th>
+                                <th class="p-4 font-bold border-b border-gray-300 w-5/12">How your Human Expertise guides the AI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Checking for Assumptions</td>
+                                <td class="p-4 italic text-gray-600 text-sm">"Are there any refund rules, deadlines, or policy details in this draft email that aren't backed up by the notes I provided? Point them out."</td>
+                                <td class="p-4 text-sm text-gray-600">AI often fills gaps by inventing generic university or corporate policies. Your prompt forces it to stick strictly to verified RTO facts.</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Improving Tone</td>
+                                <td class="p-4 italic text-gray-600 text-sm">"Play devil's advocate. If you were a worried student or parent reading this missing document reminder, which sentence would sound overly harsh or confusing?"</td>
+                                <td class="p-4 text-sm text-gray-600">AI doesn't feel stress. Prompting it with a student or parent persona helps soften bureaucratic wording while keeping compliance deadlines clear.</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Driving Action</td>
+                                <td class="p-4 italic text-gray-600 text-sm">"This enrolment follow-up is too wordy. Turn what the student needs to do into three clear, numbered steps they can easily follow on their phone today."</td>
+                                <td class="p-4 text-sm text-gray-600">AI defaults to long paragraphs. Your knowledge of busy students and apprentices directs it to create scannable, action-focused instructions that get replies.</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Contextualising</td>
+                                <td class="p-4 italic text-gray-600 text-sm">"Rewrite this update assuming the recipient is a busy host employer coordinating four apprentices and just needs a quick summary of missing Training Plan sign-offs."</td>
+                                <td class="p-4 text-sm text-gray-600">AI writes in a vacuum. You understand the difference between communicating with a school-aged learner, a parent, a trainer, or an employer.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Preparing for Enquiries</td>
+                                <td class="p-4 italic text-gray-600 text-sm">"Instead of a formal letter, draft 3 calm, plain-English talking points and clarifying questions our reception staff can use when a student asks why their certificate is on hold."</td>
+                                <td class="p-4 text-sm text-gray-600">AI defaults to stiff written templates. Your front-counter experience turns the AI into a practical support tool for real-time phone and reception conversations.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t flex justify-end bg-[#f8fafc]">
+                <button type="button" onclick="closeModal('questions-modal')" class="px-6 py-2 rounded-lg font-bold transition-colors bg-brand-navy text-brand-white hover:bg-opacity-90">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Core iteration principles tailored specifically for RTO / VET Administration
+         * and Student Services workflows.
+         */
+        const principles = [
+            {
+                title: "1. Question the Logic",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>',
+                humanThought: "You understand RTO policies, privacy boundaries, and USI/AVETMISS rules; the AI only predicts words. Challenge its assumptions so it never invents procedures or compliance shortcuts.",
+                aiQuestion: "Why did you suggest we can issue an interim Statement of Attainment? Remove that—under RTO compliance rules, we cannot issue any certification until the student's USI is verified.",
+                application: "When the AI drafts student replies, FAQ sheets, or internal procedures from rough notes, push back on any assumed policies so your admin communications stay 100% accurate."
+            },
+            {
+                title: "2. Think of the Recipient",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>',
+                humanThought: "You know who is standing at reception or reading your email. The AI doesn't understand enrolment nerves, fee stress, or busy employer schedules. Direct it to match their reality.",
+                aiQuestion: "This overdue document reminder sounds like a legal warning and will worry the student. Cut it by 30%, make the tone calm and supportive, and put the due date clearly at the top.",
+                application: "Iterating on enrolment confirmations, document chase-ups, or timetable change notices so they ease student anxiety and encourage prompt responses."
+            },
+            {
+                title: "3. Keep it Grounded",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12"/><path d="M3 21h18"/><path d="M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/><path d="M3 9l9-6 9 6"/></svg>',
+                humanThought: "You know your Student Management System (SMS), intake timelines, and front-counter processes inside out. Force the AI to ditch vague corporate jargon for exact RTO steps.",
+                aiQuestion: "Replace 'finalise your onboarding documentation' with the exact items needed before Monday's induction: verified USI, photo ID upload, and signed Training Plan.",
+                application: "Refining vague AI wording into concrete, plain-English instructions that prevent unnecessary back-and-forth phone calls and counter enquiries."
+            },
+            {
+                title: "4. Refine and Polish",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/></svg>',
+                humanThought: "You know how students, trainers, and employers scan emails on the go. Guide the AI to structure information cleanly while keeping personal details safe.",
+                aiQuestion: "This email is too dense to read on a mobile phone. Reformat the required actions as a 3-step checklist and use [square brackets] for all student-specific placeholders.",
+                application: "Formatting standard email templates, SMS file notes, and intake checklists with clear headings, scannable bullet points, and privacy-safe placeholders."
+            },
+            {
+                title: "5. Check Against Policies & Standards",
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+                humanThought: "You work within frameworks like the Standards for RTOs, Australian Privacy Principles, and customer service guidelines. The AI won't check against them unless you ask.",
+                aiQuestion: "Review this draft against Australian privacy best practice. Are we asking the student to email sensitive ID documents instead of directing them to upload via our secure student portal?",
+                application: "Using the AI as a quality-check partner to audit clarity, Australian English spelling, and privacy safety across office templates and standard operating procedures."
+            }
+        ];
+
+        const container = document.getElementById('accordion-container');
+        let openIndex = 0; // First item open by default
+
+        /**
+         * Renders all 5 principle accordion items into the DOM
+         */
+        function renderAccordions() {
+            container.innerHTML = '';
+            
+            principles.forEach((principle, index) => {
+                const isOpen = index === openIndex;
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'border mb-3 rounded-lg overflow-hidden transition-all duration-200 border-gray-200 bg-white shadow-sm';
+                
+                // Accordion Header Button
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                btn.className = `w-full flex items-center justify-between p-4 text-left focus:outline-none hover:bg-gray-50 transition-colors ${isOpen ? 'bg-brand-lightTeal border-l-4 border-brand-teal' : 'bg-white border-l-4 border-transparent'}`;
+                btn.onclick = () => toggleAccordion(index);
+                
+                // Header Content (Left side)
+                const headerLeft = document.createElement('div');
+                headerLeft.className = 'flex items-center gap-3';
+                headerLeft.innerHTML = `
+                    <div class="p-2 rounded-full shrink-0 ${isOpen ? 'bg-brand-teal text-white' : 'bg-brand-navy text-brand-white'} transition-colors duration-300">
+                        ${principle.icon}
+                    </div>
+                    <span class="font-semibold text-base md:text-lg text-brand-navy">${principle.title}</span>
+                `;
+                
+                // Chevron Icon (Right side)
+                const chevron = document.createElement('div');
+                chevron.className = `chevron shrink-0 ml-2 ${isOpen ? 'open text-brand-navy' : 'text-gray-400'}`;
+                chevron.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+                
+                btn.appendChild(headerLeft);
+                btn.appendChild(chevron);
+                
+                // Accordion Body Content
+                const contentDiv = document.createElement('div');
+                contentDiv.className = `accordion-content bg-white text-gray-800 ${isOpen ? 'open p-4 border-t border-gray-100' : 'px-4 py-0'}`;
+                
+                contentDiv.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 pt-2">
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm">
+                            <h4 class="font-bold mb-2 text-xs uppercase tracking-wider text-gray-500">Your Thought Process</h4>
+                            <p class="text-sm leading-relaxed">${principle.humanThought}</p>
+                        </div>
+                        <div class="bg-brand-lightTeal p-4 rounded-lg border border-brand-teal shadow-sm">
+                            <h4 class="font-bold mb-2 text-xs uppercase tracking-wider text-brand-navy">What to Ask the AI</h4>
+                            <p class="text-sm italic font-medium text-gray-900 leading-relaxed">"${principle.aiQuestion}"</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm">
+                            <h4 class="font-bold mb-2 text-xs uppercase tracking-wider text-gray-500">How to Apply It</h4>
+                            <p class="text-sm leading-relaxed">${principle.application}</p>
+                        </div>
+                    </div>
+                `;
+                
+                itemDiv.appendChild(btn);
+                itemDiv.appendChild(contentDiv);
+                container.appendChild(itemDiv);
+            });
+        }
+
+        /**
+         * Toggles the active accordion item
+         * @param {number} index
+         */
+        function toggleAccordion(index) {
+            openIndex = openIndex === index ? -1 : index;
+            renderAccordions();
+        }
+
+        /**
+         * Opens a modal dialog by ID
+         * @param {string} id
+         */
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        /**
+         * Closes a modal dialog by ID
+         * @param {string} id
+         */
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop
+        window.addEventListener('click', function(event) {
+            if (event.target.id === 'mindset-modal' || event.target.id === 'questions-modal') {
+                closeModal(event.target.id);
+            }
+        });
+
+        // Close open modal with Escape key
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal('mindset-modal');
+                closeModal('questions-modal');
+            }
+        });
+
+        // Initial render on load
+        window.onload = function() {
+            renderAccordions();
+        };
+    </script>
+</body>
+</html>
